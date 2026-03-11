@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aurora Catcher 🌌
 
-## Getting Started
+Aurora Catcher is a modern built-for-production web app that helps users discover when and where they are most likely to see the Northern Lights. It combines real-time geomagnetic activity (KP index), local cloud cover context, daylight calculations, and interactive maps into a tailored viewing recommendation.
 
-First, run the development server:
+## Why it was built
+Aurora chasing is infamously difficult because it requires three separate variables to align: high solar activity, clear skies, and darkness. Most forecast apps only tell you the KP index, leaving users to cross-reference multiple weather apps. Aurora Catcher acts as an all-in-one assistant targeting specific viewing locations, built as a showcase of frontend component design, mapping integrations, and intuitive UX.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Features
+- **Real-time 72-Hour Forecast**: Visualize planetary K-index predictions sourced from NOAA Space Weather Prediction Center.
+- **Viewing Conditions Score**: A sophisticated algorithm that combines geomagnetic strength with local cloud cover and daylight to give a clear 0-100 score.
+- **Interactive Global Map**: Zoom and pan across an approximated auroral oval to manually locate viewing hot-spots.
+- **Saved Locations (Itinerary)**: Pin and note favorite viewing regions directly in your browser's local storage.
+- **Beautiful UX/UI**: Immersive "night sky" design system using Next.js 14, Tailwind CSS, and Lucide React.
+- **Offline/Fallback Resilient**: Built-in mock data generators instantly take over if public space-weather APIs fail, ensuring the portfolio always works.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Screenshots
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+*(Add placeholders for screenshots here)*
+- `public/screenshots/home.png`
+- `public/screenshots/dashboard.png`
+- `public/screenshots/map.png`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Tech Stack
+- **Framework**: Next.js (App Router), React
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **State Management**: Zustand (Persisted)
+- **Maps**: Leaflet & React-Leaflet
+- **Charts**: Recharts
+- **Icons**: Lucide React
+- **APIs**: NOAA SWPC (Forecasts), Open-Meteo (Weather & Geocoding)
 
-## Learn More
+## Architecture Overview
+The app follows a heavily component-driven, modular structure:
+- `components/ui`: Generic, highly reusable base elements (Cards, Buttons, Badges).
+- `components/features`: Domain-specific components mapped to the Dashboard or Map views.
+- `services`: Data fetching layers parsing external JSON into strictly typed `interfaces`.
+- `hooks`: Global state tied to `localStorage` to avoid the need for authentication in v1.
 
-To learn more about Next.js, take a look at the following resources:
+## Setup Instructions
+1. Clone the repository: `git clone https://github.com/yourusername/aurora-catcher.git`
+2. Change directory: `cd aurora-catcher`
+3. Install dependencies: `npm install`
+4. Run the development server: `npm run dev`
+5. Open [http://localhost:3000](http://localhost:3000)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Future Roadmap
+See [docs/roadmap.md](./docs/roadmap.md) for planned v1.1 and v2 features!
