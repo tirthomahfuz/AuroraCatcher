@@ -1,48 +1,91 @@
-# Aurora Catcher 🌌
+# Aurora Catcher
 
-Aurora Catcher is a modern built-for-production web app that helps users discover when and where they are most likely to see the Northern Lights. It combines real-time geomagnetic activity (KP index), local cloud cover context, daylight calculations, and interactive maps into a tailored viewing recommendation.
+**Can I see the Northern Lights tonight?**
 
-## Why it was built
-Aurora chasing is infamously difficult because it requires three separate variables to align: high solar activity, clear skies, and darkness. Most forecast apps only tell you the KP index, leaving users to cross-reference multiple weather apps. Aurora Catcher acts as an all-in-one assistant targeting specific viewing locations, built as a showcase of frontend component design, mapping integrations, and intuitive UX.
+Aurora Catcher takes real-time geomagnetic data, cloud cover forecasts, and time-of-day context and turns them into a simple viewing score. Pick a location anywhere on Earth and get a quick answer on your chances of seeing the aurora tonight.
+
+## Why I Built This
+
+Planning a Northern Lights trip is surprisingly annoying. You have to cross-reference geomagnetic forecasts, weather apps, light pollution maps, and moonrise times across multiple sites. I wanted a single dashboard that pulls it all together and just tells me whether it's worth going outside.
+
+This is also a portfolio project that demonstrates real API integration, server-side rendering, and a polished client-side experience with Next.js.
 
 ## Features
-- **Real-time 72-Hour Forecast**: Visualize planetary K-index predictions sourced from NOAA Space Weather Prediction Center.
-- **Viewing Conditions Score**: A sophisticated algorithm that combines geomagnetic strength with local cloud cover and daylight to give a clear 0-100 score.
-- **Interactive Global Map**: Zoom and pan across an approximated auroral oval to manually locate viewing hot-spots.
-- **Saved Locations (Itinerary)**: Pin and note favorite viewing regions directly in your browser's local storage.
-- **Beautiful UX/UI**: Immersive "night sky" design system using Next.js 14, Tailwind CSS, and Lucide React.
-- **Offline/Fallback Resilient**: Built-in mock data generators instantly take over if public space-weather APIs fail, ensuring the portfolio always works.
+
+- **Viewing Score** — 0 to 100 score combining KP index, cloud cover, and darkness. Labels range from Poor to Excellent with a short explanation of current conditions.
+- **Best Viewing Window** — Identifies the best 3-hour nighttime slot based on hourly cloud cover.
+- **72-Hour Forecast Chart** — Visual timeline of predicted geomagnetic activity with a storm threshold line at KP 5.
+- **Conditions Breakdown** — Individual status indicators for each factor: geomagnetic activity, cloud cover, darkness, and overall score.
+- **Interactive Map** — Dark-themed Leaflet map with an approximate aurora oval overlay and markers for saved locations.
+- **Location Search** — Search by city name or use browser geolocation. Save favorite spots with personal notes.
+- **Graceful Fallbacks** — If NOAA or weather APIs go down, the app falls back to estimated data and shows a clear warning.
+- **Mobile Friendly** — Responsive layout with a hamburger menu, stacked cards, and touch-friendly map controls.
+- **Photography Tips** — Rotating practical tips on camera settings, location scouting, and patience.
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Framework | Next.js 16 (App Router, Server Components) |
+| Language | TypeScript |
+| Styling | Tailwind CSS v4 |
+| Charts | Recharts |
+| Maps | React-Leaflet + Leaflet |
+| State | Zustand (persisted to localStorage) |
+| Icons | Lucide React |
+| APIs | NOAA SWPC (aurora), Open-Meteo (weather + geocoding) |
+
+## Architecture
+
+```
+app/                  # Next.js App Router pages and layouts
+  dashboard/          # Server component for data fetching and scoring
+  map/                # Client component wrapping the Leaflet map
+  locations/          # Client component for saved locations
+  about/              # Static educational content
+  faq/                # Static FAQ
+
+components/
+  dashboard/          # ScoreCard, CurrentConditions, ForecastChart, etc.
+  layout/             # Navbar, Footer
+  locations/          # LocationSearch
+  map/                # AuroraMap
+  ui/                 # Reusable primitives (Button, Card, Input, Badge)
+
+services/             # API layer (aurora, weather, geocoding)
+lib/                  # Scoring algorithm and mock data generators
+hooks/                # Zustand stores
+types/                # TypeScript interfaces
+```
+
+## Getting Started
+
+```bash
+git clone https://github.com/your-username/aurora-catcher.git
+cd aurora-catcher
+
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+No API keys needed. Aurora Catcher uses free public APIs from NOAA SWPC and Open-Meteo.
 
 ## Screenshots
 
-*(Add placeholders for screenshots here)*
-- `public/screenshots/home.png`
-- `public/screenshots/dashboard.png`
-- `public/screenshots/map.png`
+Screenshots coming soon. Run the app locally to explore.
 
-## Tech Stack
-- **Framework**: Next.js (App Router), React
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **State Management**: Zustand (Persisted)
-- **Maps**: Leaflet & React-Leaflet
-- **Charts**: Recharts
-- **Icons**: Lucide React
-- **APIs**: NOAA SWPC (Forecasts), Open-Meteo (Weather & Geocoding)
+## Roadmap
 
-## Architecture Overview
-The app follows a heavily component-driven, modular structure:
-- `components/ui`: Generic, highly reusable base elements (Cards, Buttons, Badges).
-- `components/features`: Domain-specific components mapped to the Dashboard or Map views.
-- `services`: Data fetching layers parsing external JSON into strictly typed `interfaces`.
-- `hooks`: Global state tied to `localStorage` to avoid the need for authentication in v1.
+See [docs/roadmap.md](docs/roadmap.md) for details.
 
-## Setup Instructions
-1. Clone the repository: `git clone https://github.com/yourusername/aurora-catcher.git`
-2. Change directory: `cd aurora-catcher`
-3. Install dependencies: `npm install`
-4. Run the development server: `npm run dev`
-5. Open [http://localhost:3000](http://localhost:3000)
+Coming up next:
+- Unit toggling (Celsius/Fahrenheit, 12h/24h)
+- Live NOAA GeoJSON map overlay
+- Historical KP trends
+- Shareable condition cards
 
-## Future Roadmap
-See [docs/roadmap.md](./docs/roadmap.md) for planned v1.1 and v2 features!
+## License
+
+MIT

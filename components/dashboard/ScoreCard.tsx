@@ -1,40 +1,49 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ViewingScore } from "@/lib/scoring";
+import { Eye } from "lucide-react";
 
 interface ScoreCardProps {
     scoreData: ViewingScore;
 }
 
+const scoreColorMap: Record<ViewingScore['label'], string> = {
+    Excellent: 'from-emerald-500/20 to-emerald-600/5',
+    Good: 'from-sky-500/20 to-sky-600/5',
+    Fair: 'from-amber-500/15 to-amber-600/5',
+    Poor: 'from-red-500/15 to-red-600/5',
+};
+
+const badgeVariantMap: Record<ViewingScore['label'], 'success' | 'default' | 'secondary' | 'destructive'> = {
+    Excellent: 'success',
+    Good: 'default',
+    Fair: 'secondary',
+    Poor: 'destructive',
+};
+
 export function ScoreCard({ scoreData }: ScoreCardProps) {
     const { score, label, explanation } = scoreData;
 
-    const getBadgeVariant = (label: string) => {
-        switch (label) {
-            case 'Excellent': return 'success';
-            case 'Good': return 'default';
-            case 'Fair': return 'secondary';
-            default: return 'destructive';
-        }
-    };
-
     return (
         <Card className="relative overflow-hidden">
-            <div className={`absolute top-0 right-0 w-32 h-32 bg-primary/20 blur-3xl -mr-10 -mt-10 rounded-full pointer-events-none`} />
-            <CardHeader className="pb-2">
+            <div className={`absolute inset-0 bg-gradient-to-br ${scoreColorMap[label]} pointer-events-none`} />
+            <CardHeader className="pb-2 relative">
                 <div className="flex justify-between items-start">
-                    <CardTitle className="text-xl">Viewing Conditions</CardTitle>
-                    <Badge variant={getBadgeVariant(label)} className="text-sm px-3 py-1">
+                    <CardTitle className="text-base font-medium flex items-center gap-2 text-muted-foreground">
+                        <Eye className="h-4 w-4" />
+                        Viewing Score
+                    </CardTitle>
+                    <Badge variant={badgeVariantMap[label]} className="text-xs px-2.5 py-0.5">
                         {label}
                     </Badge>
                 </div>
             </CardHeader>
-            <CardContent>
-                <div className="flex items-end gap-x-2 mb-4">
-                    <span className="text-6xl font-bold tracking-tighter">{score}</span>
-                    <span className="text-muted-foreground pb-2">/ 100</span>
+            <CardContent className="relative">
+                <div className="flex items-end gap-x-1.5 mb-3">
+                    <span className="text-5xl font-bold tracking-tighter tabular-nums">{score}</span>
+                    <span className="text-muted-foreground pb-1.5 text-sm font-medium">/ 100</span>
                 </div>
-                <p className="text-sm text-foreground/80 leading-relaxed font-medium">
+                <p className="text-sm text-foreground/70 leading-relaxed">
                     {explanation}
                 </p>
             </CardContent>

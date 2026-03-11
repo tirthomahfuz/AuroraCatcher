@@ -1,7 +1,7 @@
 export interface KpForecast {
   timeTag: string;
   kp: number;
-  observed: string; // 'observed' | 'estimated' | 'predicted'
+  observed: 'observed' | 'estimated' | 'predicted';
 }
 
 export interface AuroraCurrentConditions {
@@ -12,4 +12,5 @@ export interface AuroraCurrentConditions {
 export interface AuroraForecastData {
   current: AuroraCurrentConditions;
   forecast: KpForecast[];
+  isMock?: boolean; // true when using fallback data
 }
